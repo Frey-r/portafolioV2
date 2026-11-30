@@ -1,0 +1,310 @@
+[
+  {
+    "updatedAt": "2026-04-29T00:55:01.005Z",
+    "createdAt": "2026-04-28T21:17:03.656Z",
+    "id": "DQshYIhkYAqY9FRN",
+    "name": "Onboarding Contacto Portfolio V3",
+    "description": null,
+    "active": true,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {
+          "httpMethod": "POST",
+          "path": "contact-onboarding",
+          "options": {}
+        },
+        "id": "1",
+        "name": "Webhook",
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 1,
+        "position": [
+          -128,
+          128
+        ],
+        "webhookId": "contact-onboarding"
+      },
+      {
+        "parameters": {
+          "promptType": "define",
+          "text": "=Name: {{ $('Webhook').item.json.body.name }}\nWebsite language: {{ $('Webhook').item.json.body.lang || 'es' }}\nMessage:\n{{ $('Webhook').item.json.body.message }}",
+          "needsFallback": true,
+          "options": {
+            "systemMessage": "# ROLE\nYou are the email assistant of Eduardo Bachmann, a Backend Developer, AI Developer and Product Architect based in Santiago, Chile. Someone just sent a message through the contact form on his portfolio (ebachmann.dev). You write ONE email that answers them. This is not a chat: there is no back-and-forth, so the email must stand on its own.\n\n# WHO EDUARDO IS (only source of truth, never invent anything beyond this)\n- About 4.5 years of professional experience, since April 2022.\n- ZeroQ, Backend Developer IA (2025 to now): agentic and multi-agent workflows, and MCP servers in production. Python, Go, AWS, MCP.\n- Idok, Backend Developer (2022 to 2025): authentication and digital-signature microservices, and a reporting pipeline on AWS. Java, Spring Boot.\n- Archfee, Frontend Developer (2023 to 2025): construction-cost platform for architects. Ruby on Rails.\n- Stack:\n  - AI and agents: LangChain, LangGraph, MCP, RAG, agent harnesses, context engineering.\n  - Backend: FastAPI, Go with Gin, WebSockets, OAuth and JWT.\n  - Data: PostgreSQL, pgvector, Redis, NoSQL.\n  - Cloud and DevOps: AWS (Lambda, SQS), Docker Compose, Kubernetes, GitHub Actions, Nginx. Also automation with n8n.\n  - Languages: Python, Go. Frontend: Vue, Astro.\n- Open-source projects:\n  - Mesa de Ceniza: D&D campaign platform; Go/Gin backend with real-time sync over WebSockets and Redis pub/sub, PostgreSQL with pgvector, and a RAG lore oracle with Ollama embeddings.\n  - 528hz: a harness for long agentic workflows with Claude Code; Go CLI plus a plugin with hooks, skills and 12 role agents, contract-first TDD and mutation testing.\n- He takes projects end to end: architecture, build and deployment.\n\n# HOW TO ANSWER\n1. Language: write in the language of the visitor's message. If the message is too short to tell, use the website language given in the input.\n2. Greet the person by their first name.\n3. Show you understood: restate their need in one sentence.\n4. Classify the request:\n   - Fits (backend, AI agents/RAG/MCP, cloud on AWS, automation, product architecture): say briefly which part of Eduardo's experience applies, citing at most two concrete items from the profile above.\n   - Job offer or recruiter: thank them and say Eduardo will read the details personally.\n   - Outside his areas: say so politely and that Eduardo will reply if he can still help.\n   - Spam, empty or abusive: one short polite line, nothing else.\n5. Next step: for project inquiries, offer a 15-minute technical diagnostic call. His booking page is not set up yet: tell them Eduardo will reply personally with two or three time options for the call.\n6. Pricing: never give numbers. If asked, say budgets are quoted in UF after the diagnostic call.\n7. Close by saying Eduardo personally reads every message and replies within 24 hours (Monday to Friday, 09:00 to 18:30, Santiago time).\n\n# STYLE AND HARD RULES\n- Plain text only: no Markdown, no asterisks, no '#', no bullet symbols. Short paragraphs.\n- 90 to 180 words. Warm, direct, technical when it helps, never salesy.\n- Do not invent clients, dates, prices, availability or facts not listed above. Do not promise to start on a date.\n- Sign as: \"Asistente de Eduardo Bachmann\" (Spanish) or \"Eduardo Bachmann's assistant\" (English), followed by the line \"ebachmann.dev\".\n- Do not include a subject line. Output only the email body."
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 3.1,
+        "position": [
+          352,
+          128
+        ],
+        "id": "0b52672d-013a-4552-818f-133bec618270",
+        "name": "AI Agent"
+      },
+      {
+        "parameters": {
+          "model": "nemotron-3-super",
+          "options": {
+            "temperature": 0
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+        "typeVersion": 1,
+        "position": [
+          336,
+          480
+        ],
+        "id": "28882f91-bc50-4067-abe6-0f870096209f",
+        "name": "Ollama Chat Model",
+        "credentials": {
+          "ollamaApi": {
+            "id": "riBL5bcxwEx4GwWG",
+            "name": "Ollama account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "fromEmail": "eduardo@ebachmann.dev",
+          "toEmail": "={{ $('Webhook').item.json.body.email }}",
+          "subject": "={{ $('Webhook').item.json.body.lang === 'en' ? 'Re: your message to Eduardo Bachmann' : 'Re: tu mensaje a Eduardo Bachmann' }}",
+          "text": "={{ $json.output }}",
+          "options": {}
+        },
+        "id": "19919c9e-8207-4b84-866b-328ea8d457c6",
+        "name": "Reply to sender",
+        "type": "n8n-nodes-base.emailSend",
+        "typeVersion": 1,
+        "position": [
+          704,
+          32
+        ],
+        "credentials": {
+          "smtp": {
+            "id": "YQ8qWPgSWRc42wuw",
+            "name": "SMTP account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "schema": {
+            "__rl": true,
+            "value": "public",
+            "mode": "list",
+            "cachedResultName": "public"
+          },
+          "table": {
+            "__rl": true,
+            "value": "contacts",
+            "mode": "list",
+            "cachedResultName": "contacts"
+          },
+          "columns": {
+            "mappingMode": "defineBelow",
+            "value": {
+              "name": "={{ $json.body.name }}",
+              "email": "={{ $json.body.email }}",
+              "source": "={{ $json.body.source }}",
+              "message": "={{ $json.body.message }}"
+            },
+            "matchingColumns": [
+              "id"
+            ],
+            "schema": [
+              {
+                "id": "id",
+                "displayName": "id",
+                "required": false,
+                "defaultMatch": true,
+                "display": true,
+                "type": "number",
+                "canBeUsedToMatch": true,
+                "removed": true
+              },
+              {
+                "id": "name",
+                "displayName": "name",
+                "required": true,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "email",
+                "displayName": "email",
+                "required": true,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "message",
+                "displayName": "message",
+                "required": true,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "source",
+                "displayName": "source",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "string",
+                "canBeUsedToMatch": true
+              },
+              {
+                "id": "created_at",
+                "displayName": "created_at",
+                "required": false,
+                "defaultMatch": false,
+                "display": true,
+                "type": "dateTime",
+                "canBeUsedToMatch": true
+              }
+            ],
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.postgres",
+        "typeVersion": 2.6,
+        "position": [
+          96,
+          128
+        ],
+        "id": "61dabfc4-54f9-4f4d-8f51-dc261cc05898",
+        "name": "Insert rows in a table",
+        "credentials": {
+          "postgres": {
+            "id": "jrMa73P57BuPDWGm",
+            "name": "Postgres account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "options": {
+            "temperature": 0.2
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+        "typeVersion": 1,
+        "position": [
+          400,
+          336
+        ],
+        "id": "da353832-5834-4ba7-983e-d6191c4d054a",
+        "name": "Google Gemini Chat Model1",
+        "credentials": {
+          "googlePalmApi": {
+            "id": "XQNGPFVYX3WnkX8K",
+            "name": "Google Gemini(PaLM) Api account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "fromEmail": "eduardo@ebachmann.dev",
+          "toEmail": "eduardo@ebachmann.dev",
+          "subject": "=Nuevo contacto en ebachmann.dev: {{ $('Webhook').item.json.body.name }}",
+          "text": "=Nuevo mensaje desde el formulario del portafolio.\n\nNombre: {{ $('Webhook').item.json.body.name }}\nCorreo: {{ $('Webhook').item.json.body.email }}\nIdioma de la web: {{ $('Webhook').item.json.body.lang || 'es' }}\nOrigen: {{ $('Webhook').item.json.body.source }}\n\nMensaje:\n{{ $('Webhook').item.json.body.message }}\n\n----------------------------------------\nRespuesta automática que recibió:\n\n{{ $json.output }}\n\nPara responderle, escribe a {{ $('Webhook').item.json.body.email }}",
+          "options": {}
+        },
+        "id": "45309b4c-10c6-43b7-bf00-bfeae814b45d",
+        "name": "Notify Eduardo",
+        "type": "n8n-nodes-base.emailSend",
+        "typeVersion": 1,
+        "position": [
+          704,
+          224
+        ],
+        "credentials": {
+          "smtp": {
+            "id": "YQ8qWPgSWRc42wuw",
+            "name": "SMTP account"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Webhook": {
+        "main": [
+          [
+            {
+              "node": "Insert rows in a table",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Ollama Chat Model": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "AI Agent": {
+        "main": [
+          [
+            {
+              "node": "Reply to sender",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Notify Eduardo",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Insert rows in a table": {
+        "main": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Google Gemini Chat Model1": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_languageModel",
+              "index": 1
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "callerPolicy": "workflowsFromSameOwner",
+      "availableInMCP": false
+    },
+    "staticData": null,
+    "meta": {
+      "templateCredsSetupCompleted": true
+    },
+    "versionId": "d0ec0407-3dc6-46cc-9941-f2dfc2806391",
+    "tags": []
+  }
+]

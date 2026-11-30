@@ -27,16 +27,22 @@ services:
       - "8082:8082"
     environment:
       - PORT=8082
+      # n8n answers each contact; reached over the shared Docker network
+      - N8N_CONTACT_WEBHOOK=http://n8n:5678/webhook/contact-onboarding
     volumes:
       - backend-data:/app/data
     env_file:
       - ../back_portfolio/.env
     networks:
       - portfolio-network
+      - n8n-net
 
 networks:
   portfolio-network:
     driver: bridge
+  n8n-net:
+    external: true
+    name: n8n_proyect_lom-net
 
 volumes:
   backend-data:

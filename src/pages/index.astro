@@ -49,6 +49,7 @@ const description = "Eduardo Bachmann: Backend Developer, AI Developer y Product
     <div class="copy">
       <div class="rule"></div>
       <p data-i="h.p">Microservicios, flujos de IA agéntica y arquitecturas cloud. Desde Santiago, Chile.</p>
+      <a class="push" id="push" href="https://github.com/Frey-r" target="_blank" rel="noopener" hidden><i aria-hidden="true"></i><span data-i="h.push">Último push</span> <b id="pushRepo"></b> <span id="pushAgo"></span></a>
     </div>
     <div class="disc" aria-hidden="true">
       <ul><li><span style="--i:0">PYTHON</span></li><li><span style="--i:1">GO · GIN</span></li><li><span style="--i:2">FASTAPI</span></li><li><span style="--i:3">WEBSOCKETS</span></li><li><span style="--i:4">OAUTH · JWT</span></li><li><span style="--i:5">SQL · NOSQL</span></li></ul>
@@ -158,18 +159,31 @@ const description = "Eduardo Bachmann: Backend Developer, AI Developer y Product
   <div class="wrap">
     <h2 data-i="c.t">¿Construimos algo?</h2>
     <div class="cg">
-      <div>
+      <form class="cf" id="cf" novalidate>
+        <div class="cf2">
+          <label class="fl"><span data-i="c.fn">Nombre</span><input name="name" autocomplete="name" required maxlength="120"></label>
+          <label class="fl"><span data-i="c.fe">Correo</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        </div>
+        <label class="fl"><span data-i="c.fm">Cuéntame de tu proyecto</span><textarea name="message" rows="4" required maxlength="5000"></textarea></label>
+        <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+        <div class="cff">
+          <button class="btn send" type="submit"><span data-i="c.send">Enviar mensaje</span>&nbsp;→</button>
+          <p class="cfs" id="cfs" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="side">
+        <p class="alt" data-i="c.alt">O escríbeme directo</p>
         <p class="mail"><a href="mailto:eduardo@ebachmann.dev">eduardo@ebachmann.dev</a></p>
         <div class="btns">
           <button class="btn" id="copy" type="button" data-i="c.copy">Copiar correo</button>
           <a class="btn" href="https://www.linkedin.com/in/eduardo-bachmann-20a275183/" target="_blank" rel="noopener">LinkedIn&nbsp;↗</a>
           <a class="btn" href="https://github.com/Frey-r" target="_blank" rel="noopener">GitHub&nbsp;↗</a>
         </div>
+        <dl class="facts">
+          <div><dt data-i="c.r">Respuesta</dt><dd data-i="c.rv">En menos de 24 horas</dd></div>
+          <div><dt data-i="c.h">Hora local en Santiago</dt><dd id="clock">--:--</dd></div>
+        </dl>
       </div>
-      <dl class="facts">
-        <div><dt data-i="c.r">Respuesta</dt><dd data-i="c.rv">En menos de 24 horas</dd></div>
-        <div><dt data-i="c.h">Hora local en Santiago</dt><dd id="clock">--:--</dd></div>
-      </dl>
     </div>
   </div>
 </section>
@@ -333,9 +347,10 @@ const EN={'n.exp':'Experience','n.proj':'Projects','n.ct':'Contact','n.cta':'Get
 'f.cl':'Client','f.cls':'sheets, virtual tabletop, chat','f.ses':'Session in','f.plg':'hooks · skills · 12 agents','f.rep':'and reports',
 's.s':'What I build with every day','s.ai':'AI and agents','s.data':'Data','s.cloud':'Cloud and DevOps','s.lang':'Languages',
 'c.t':'Let’s build something.','c.copy':'Copy email','c.r':'Response','c.rv':'Within 24 hours','c.h':'Local time in Santiago',
+'h.push':'Last push','c.fn':'Name','c.fe':'Email','c.fm':'Tell me about your project','c.send':'Send message','c.alt':'Or write to me directly',
 'ft.t':'Designed to endure.','ft.up':'Back to top'};
 const tx=$$('[data-i]'); tx.forEach(e=>e._es=e.textContent);
-const langBtn=$('#lang'); let lang='es';
+const langBtn=$('#lang'), onLang=[]; let lang='es';
 const start=new Date(2022,3,1);
 function years(){
   const y=Math.floor((Date.now()-start)/31557600000*10)/10, el=$('#yrs');
@@ -346,7 +361,7 @@ function setLang(l){
   lang=l; document.documentElement.lang=l;
   tx.forEach(e=>{const v=l==='en'?EN[e.dataset.i]:e._es; if(v!=null)e.textContent=v});
   langBtn.innerHTML=l==='es'?'<b>ES</b> / EN':'ES / <b>EN</b>';
-  years(); try{localStorage.setItem('eb-lang',l)}catch(e){}
+  years(); onLang.forEach(f=>f()); try{localStorage.setItem('eb-lang',l)}catch(e){}
   requestAnimationFrame(layout);
 }
 langBtn.addEventListener('click',()=>setLang(lang==='es'?'en':'es'));
@@ -363,6 +378,50 @@ cp.addEventListener('click',()=>{
   const done=ok=>{cp.textContent=ok?(lang==='en'?'Copied ✓':'Copiado ✓'):(lang==='en'?'Select the email to copy it':'Selecciona el correo para copiarlo');
     setTimeout(()=>{cp.textContent=lang==='en'?EN['c.copy']:cp._es},2200)};
   try{navigator.clipboard.writeText('eduardo@ebachmann.dev').then(()=>done(true),()=>done(false))}catch(e){done(false)}
+});
+
+/* last push: own backend first (token, cached), then GitHub's public API */
+let push=null;
+const pushEl=$('#push');
+function renderPush(){
+  if(!push)return;
+  const s=(push.at-Date.now())/1000, rtf=new Intl.RelativeTimeFormat(lang,{numeric:'auto'});
+  const U=[['year',31536000],['month',2592000],['week',604800],['day',86400],['hour',3600],['minute',60]];
+  const u=U.find(([,n])=>Math.abs(s)>=n), ago=u?rtf.format(Math.round(s/u[1]),u[0]):rtf.format(0,'minute');
+  $('#pushRepo').textContent=push.repo; $('#pushAgo').textContent='· '+ago;
+  pushEl.href='https://github.com/'+push.full; pushEl.title=push.full;
+  pushEl.hidden=false;
+}
+const getJson=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+const setPush=(full,at)=>{const d=new Date(at); if(!full||isNaN(d))throw 0; push={full,repo:full.split('/').pop(),at:d.getTime()}};
+(async()=>{
+  try{const d=await getJson('/api-portfolio/github/last-push'); setPush(d.repo,d.pushed_at); return renderPush()}catch(e){}
+  try{const ev=(await getJson('https://api.github.com/users/Frey-r/events/public')).find(x=>x.type==='PushEvent'); setPush(ev.repo.name,ev.created_at); return renderPush()}catch(e){}
+  try{const r=(await getJson('https://api.github.com/users/Frey-r/repos?type=owner&sort=pushed&per_page=1'))[0]; setPush(r.full_name,r.pushed_at); renderPush()}catch(e){}
+})();
+onLang.push(renderPush); setInterval(renderPush,60000);
+
+/* contact form: the backend stores it and n8n answers by email */
+const cf=$('#cf'), cfs=$('#cfs'), send=$('.send',cf);
+const MSG={es:{need:'Completa nombre, un correo válido y tu mensaje.',sending:'Enviando…',ok:'¡Recibido! Te llegará una respuesta a tu correo en unos minutos.',
+  many:'Demasiados intentos. Espera un minuto y vuelve a probar.',fail:'No se pudo enviar. Escríbeme directo a eduardo@ebachmann.dev.'},
+  en:{need:'Fill in your name, a valid email and your message.',sending:'Sending…',ok:'Got it! A reply will reach your inbox in a few minutes.',
+  many:'Too many attempts. Wait a minute and try again.',fail:'It could not be sent. Write to me directly at eduardo@ebachmann.dev.'}};
+let cfState='';
+const status=(k,cls)=>{cfState=k; cfs.textContent=k?MSG[lang][k]:''; cfs.className='cfs'+(cls?' '+cls:'')};
+onLang.push(()=>{if(cfState)status(cfState,cfs.className.replace('cfs','').trim())});
+cf.addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  cf.classList.add('tried');
+  if(!cf.checkValidity()){status('need','err');(cf.querySelector(':invalid')||cf).focus();return}
+  const f=new FormData(cf), body={name:f.get('name'),email:f.get('email'),message:f.get('message'),website:f.get('website'),lang};
+  send.disabled=true; status('sending');
+  try{
+    const r=await fetch('/api-portfolio/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(r.ok){cf.reset();cf.classList.remove('tried');status('ok','ok')}
+    else status(r.status===429?'many':r.status===400?'need':'fail','err');
+  }catch(e){status('fail','err')}
+  send.disabled=false;
 });
 }
 </script>
