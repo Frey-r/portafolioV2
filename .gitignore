@@ -35,3 +35,6 @@ bun.lockb
 # Mockups
 mockups/
 portafolio.code-workspace
+
+# n8n workflow backups made by n8n/deploy.sh
+n8n/backups/

@@ -5,7 +5,7 @@
     "id": "DQshYIhkYAqY9FRN",
     "name": "Onboarding Contacto Portfolio V3",
     "description": null,
-    "active": true,
+    "active": false,
     "isArchived": false,
     "nodes": [
       {
@@ -40,7 +40,8 @@
           128
         ],
         "id": "0b52672d-013a-4552-818f-133bec618270",
-        "name": "AI Agent"
+        "name": "AI Agent",
+        "onError": "continueRegularOutput"
       },
       {
         "parameters": {
@@ -77,8 +78,8 @@
         "type": "n8n-nodes-base.emailSend",
         "typeVersion": 1,
         "position": [
-          704,
-          32
+          800,
+          16
         ],
         "credentials": {
           "smtp": {
@@ -214,16 +215,16 @@
         "parameters": {
           "fromEmail": "eduardo@ebachmann.dev",
           "toEmail": "eduardo@ebachmann.dev",
-          "subject": "=Nuevo contacto en ebachmann.dev: {{ $('Webhook').item.json.body.name }}",
-          "text": "=Nuevo mensaje desde el formulario del portafolio.\n\nNombre: {{ $('Webhook').item.json.body.name }}\nCorreo: {{ $('Webhook').item.json.body.email }}\nIdioma de la web: {{ $('Webhook').item.json.body.lang || 'es' }}\nOrigen: {{ $('Webhook').item.json.body.source }}\n\nMensaje:\n{{ $('Webhook').item.json.body.message }}\n\n----------------------------------------\nRespuesta automática que recibió:\n\n{{ $json.output }}\n\nPara responderle, escribe a {{ $('Webhook').item.json.body.email }}",
+          "subject": "=Nuevo contacto en ebachmann.dev: {{ $('Webhook').item.json.body.name }}{{ $json.output ? '' : ' [sin respuesta IA]' }}",
+          "text": "=Nuevo mensaje desde el formulario del portafolio.\n\nNombre: {{ $('Webhook').item.json.body.name }}\nCorreo: {{ $('Webhook').item.json.body.email }}\nIdioma de la web: {{ $('Webhook').item.json.body.lang || 'es' }}\nOrigen: {{ $('Webhook').item.json.body.source }}\n\nMensaje:\n{{ $('Webhook').item.json.body.message }}\n\n----------------------------------------\nRespuesta automática que recibió:\n\n{{ $json.output || ('(No se envió respuesta automática: el modelo de IA falló. Detalle: ' + JSON.stringify($json.error || 'sin detalle') + ')') }}\n\nPara responderle, escribe a {{ $('Webhook').item.json.body.email }}",
           "options": {}
         },
-        "id": "45309b4c-10c6-43b7-bf00-bfeae814b45d",
+        "id": "94f10ff3-499f-4313-862d-7a1fc2c75fb6",
         "name": "Notify Eduardo",
         "type": "n8n-nodes-base.emailSend",
         "typeVersion": 1,
         "position": [
-          704,
+          800,
           224
         ],
         "credentials": {
@@ -232,6 +233,40 @@
             "name": "SMTP account"
           }
         }
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose"
+            },
+            "conditions": [
+              {
+                "id": "9d6149ed-14ec-47fc-8a30-b1f7b177bee4",
+                "leftValue": "={{ $json.output || '' }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "string",
+                  "operation": "notEmpty",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "looseTypeValidation": true,
+          "options": {}
+        },
+        "id": "d50ff4a0-2514-469c-828b-02d5294e1e89",
+        "name": "AI replied?",
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2,
+        "position": [
+          560,
+          32
+        ]
       }
     ],
     "connections": {
@@ -261,7 +296,7 @@
         "main": [
           [
             {
-              "node": "Reply to sender",
+              "node": "AI replied?",
               "type": "main",
               "index": 0
             },
@@ -294,6 +329,18 @@
             }
           ]
         ]
+      },
+      "AI replied?": {
+        "main": [
+          [
+            {
+              "node": "Reply to sender",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          []
+        ]
       }
     },
     "settings": {
@@ -304,7 +351,7 @@
     "meta": {
       "templateCredsSetupCompleted": true
     },
-    "versionId": "d0ec0407-3dc6-46cc-9941-f2dfc2806391",
+    "versionId": "959c3dbc-cf1a-44b0-9ccd-c64659a23021",
     "tags": []
   }
 ]
