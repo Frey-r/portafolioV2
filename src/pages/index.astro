@@ -99,42 +99,54 @@ const description = "Eduardo Bachmann: Backend Developer, AI Developer y Product
 
 <section class="band" id="proyectos">
   <div class="wrap">
-    <div class="sh"><h2 data-i="p.t">Proyectos</h2><p data-i="p.s">Código abierto en GitHub</p></div>
+    <div class="sh"><h2 data-i="p.t">Proyectos</h2><p data-i="p.s">En producción</p></div>
     <article class="proj">
-      <div class="pt">
-        <h3>Mesa de Ceniza</h3>
-        <p data-i="p1.d">Plataforma para campañas de D&amp;D en red local: personajes, mesa virtual, encuentros, mercado y bastiones, y un oráculo de lore con RAG. El backend en Go sincroniza la mesa en tiempo real con WebSockets y Redis pub/sub, guarda todo en PostgreSQL con pgvector y usa un pool de workers que genera embeddings con Ollama. Se levanta con Docker Compose por perfiles.</p>
-        <ul class="tags"><li>Go · Gin</li><li>React · TS</li><li>PostgreSQL · pgvector</li><li>Redis</li><li>WebSockets</li><li>Ollama</li><li>Docker Compose</li></ul>
-        <a class="gh" href="https://github.com/Frey-r/dnd_sheet-manager" target="_blank" rel="noopener"><span data-i="p.gh">Ver código en GitHub</span>&nbsp;↗</a>
+      <div class="ph">
+        <div class="pt">
+          <h3>Edicto</h3>
+          <p data-i="p1.d">Plataforma para publicar apps web con una revisión legal y de costos en cada despliegue, pensada para la ley chilena de datos personales. Un asistente de IA despliega por MCP: crea la app, su base de datos y sus secretos, y el gate bloquea credenciales en el código o datos personales en logs antes de publicar. Cobro por uso con Webpay.</p>
+        </div>
+        <div class="pm">
+          <ul class="tags"><li>Rust</li><li>WebAssembly</li><li>Serverless edge</li><li>PostgreSQL</li><li>MCP</li><li>Vue · Astro</li></ul>
+          <a class="gh" href="https://edicto.dev" target="_blank" rel="noopener"><span data-i="p.web">Ver sitio</span>&nbsp;↗</a>
+        </div>
       </div>
-      <div class="flow" role="img" aria-label="Cliente React conectado por HTTP y WebSocket a la API en Go con Gin, que usa PostgreSQL con pgvector, Redis pub/sub y workers RAG con Ollama">
-        <div class="nd"><span data-i="f.cl">Cliente</span> React<small data-i="f.cls">fichas, mesa virtual, chat</small></div>
-        <i class="pp"><span>HTTP · WebSocket</span></i>
-        <div class="nd hi">API Go · Gin<small>JWT · rate limit</small></div>
-        <div class="br">
-          <div class="nd db">PostgreSQL<small>pgvector</small></div>
-          <div class="nd">Redis<small>pub/sub</small></div>
-          <div class="nd">Workers RAG<small>Ollama</small></div>
+      <div class="gal">
+        <figure class="big"><img src="/proyectos/edicto-portada-1600.webp" srcset="/proyectos/edicto-portada-800.webp 800w, /proyectos/edicto-portada-1600.webp 1600w" sizes="(max-width: 700px) 92vw, 760px" width="1600" height="1000" alt="Portada de Edicto: hosting para apps hechas con IA" loading="lazy" decoding="async"></figure>
+        <figure><img src="/proyectos/edicto-como-1600.webp" srcset="/proyectos/edicto-como-800.webp 800w, /proyectos/edicto-como-1600.webp 1600w" sizes="(max-width: 700px) 92vw, 380px" width="1600" height="1000" alt="Edicto, cómo funciona: del asistente a producción" loading="lazy" decoding="async"></figure>
+        <figure><img src="/proyectos/edicto-precios-1600.webp" srcset="/proyectos/edicto-precios-800.webp 800w, /proyectos/edicto-precios-1600.webp 1600w" sizes="(max-width: 700px) 92vw, 380px" width="1600" height="1000" alt="Edicto, precios: prepago por uso en pesos" loading="lazy" decoding="async"></figure>
+        <div class="term" role="img" aria-label="Registro de un despliegue real de Mister en Edicto: gate legal aprobado y app publicada en cinco segundos">
+          <div class="tt"><span data-i="p1.log">Despliegue real de Mister, pedido por un asistente de IA</span><b>live</b></div>
+          <div><span class="t">02:30:08</span> Despliegue 95996484 de mister (web)</div>
+          <div><span class="t">02:30:08</span> Gate legal: revisando código y configuración</div>
+          <div><span class="t">02:30:09</span> <span class="ok">Gate legal aprobado</span> · conexión DATOS → base · 3 secretos conservados</div>
+          <div><span class="t">02:30:13</span> Publicada en <span class="ok">apps.edicto.dev/mister</span></div>
         </div>
       </div>
     </article>
     <article class="proj">
-      <div class="pt">
-        <h3>528hz</h3>
-        <p data-i="p2.d">Harness para flujos agénticos largos con Claude Code. Un CLI en Go y un plugin con hooks, skills y 12 agentes de rol hacen que el agente trabaje desde contratos y TDD, con tests bloqueados por sha256 y mutation testing. Registra cada decisión en logs JSONL con índice SQLite y compara rondas de mejora con estadística.</p>
-        <ul class="tags"><li>Go</li><li>Claude Code</li><li>SQLite</li><li>TDD</li><li>Mutation testing</li></ul>
-        <a class="gh" href="https://github.com/Frey-r/528hz" target="_blank" rel="noopener"><span data-i="p.gh">Ver código en GitHub</span>&nbsp;↗</a>
+      <div class="ph">
+        <div class="pt">
+          <h3>Mister</h3>
+          <p data-i="p2.d">Tutor de inglés por voz: conversas 20 minutos con un tutor que te responde en tiempo real, acepta que lo interrumpas y te da subtítulos. Evalúa tu pronunciación palabra por palabra y sonido por sonido. Planes mensuales con tope de uso y pago recurrente. Construido y desplegado completo sobre Edicto.</p>
+        </div>
+        <div class="pm">
+          <ul class="tags"><li>JavaScript</li><li data-i="p2.rt">Voz en tiempo real</li><li>WebSocket</li><li>PostgreSQL</li><li>Webpay</li></ul>
+          <a class="gh" href="https://apps.edicto.dev/mister-mister-dbaf1b/" target="_blank" rel="noopener"><span data-i="p.web">Ver sitio</span>&nbsp;↗</a>
+        </div>
       </div>
-      <div class="flow" role="img" aria-label="Sesión de Claude Code, plugin con hooks, skills y agentes, CLI hz en Go, que maneja logs JSONL con SQLite, TDD con mutation testing y un dashboard">
-        <div class="nd"><span data-i="f.ses">Sesión de</span> Claude Code</div>
-        <i class="pp"></i>
-        <div class="nd">Plugin<small data-i="f.plg">hooks · skills · 12 agentes</small></div>
-        <i class="pp"></i>
-        <div class="nd hi">CLI hz<small>Go</small></div>
-        <div class="br">
-          <div class="nd db">JSONL<small>+ SQLite</small></div>
-          <div class="nd">TDD<small>mutation testing</small></div>
-          <div class="nd">Dashboard<small data-i="f.rep">e informes</small></div>
+      <div class="gal">
+        <figure class="big"><img src="/proyectos/mister-portada-1600.webp" srcset="/proyectos/mister-portada-800.webp 800w, /proyectos/mister-portada-1600.webp 1600w" sizes="(max-width: 700px) 92vw, 760px" width="1600" height="1000" alt="Portada de Mister: tutor de inglés por voz" loading="lazy" decoding="async"></figure>
+        <figure><img src="/proyectos/mister-practica-1600.webp" srcset="/proyectos/mister-practica-800.webp 800w, /proyectos/mister-practica-1600.webp 1600w" sizes="(max-width: 700px) 92vw, 380px" width="1600" height="1000" alt="Mister, práctica de pronunciación con puntaje por palabra" loading="lazy" decoding="async"></figure>
+        <figure><img src="/proyectos/mister-planes-1600.webp" srcset="/proyectos/mister-planes-800.webp 800w, /proyectos/mister-planes-1600.webp 1600w" sizes="(max-width: 700px) 92vw, 380px" width="1600" height="1000" alt="Mister, planes mensuales" loading="lazy" decoding="async"></figure>
+        <div class="aud" id="aud">
+          <button class="play" id="audBtn" type="button" aria-label="Escuchar al tutor" data-es="Escuchar al tutor" data-en="Listen to the tutor"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+          <div class="onda" aria-hidden="true"><i style="height:14px;animation-delay:0.00s"></i><i style="height:26px;animation-delay:0.12s"></i><i style="height:38px;animation-delay:0.24s"></i><i style="height:22px;animation-delay:0.36s"></i><i style="height:44px;animation-delay:0.48s"></i><i style="height:30px;animation-delay:0.60s"></i><i style="height:18px;animation-delay:0.00s"></i><i style="height:40px;animation-delay:0.12s"></i><i style="height:28px;animation-delay:0.24s"></i><i style="height:12px;animation-delay:0.36s"></i><i style="height:34px;animation-delay:0.48s"></i><i style="height:44px;animation-delay:0.60s"></i><i style="height:24px;animation-delay:0.00s"></i><i style="height:16px;animation-delay:0.12s"></i><i style="height:36px;animation-delay:0.24s"></i><i style="height:28px;animation-delay:0.36s"></i><i style="height:42px;animation-delay:0.48s"></i><i style="height:20px;animation-delay:0.60s"></i><i style="height:30px;animation-delay:0.00s"></i><i style="height:14px;animation-delay:0.12s"></i><i style="height:38px;animation-delay:0.24s"></i><i style="height:26px;animation-delay:0.36s"></i><i style="height:18px;animation-delay:0.48s"></i><i style="height:32px;animation-delay:0.60s"></i></div>
+          <div class="tr">
+            <p><b data-i="p2.listen">Escucha al tutor.</b> Ana: “Hi! My name is Ana. Can you ask me a question about my weekend?”</p>
+            <p class="tu">Mister: “Hello Anna, it’s nice to meet you! Did you do anything fun or relaxing this weekend?”</p>
+          </div>
+          <audio id="audEl" src="/proyectos/mister-tutor.wav" preload="none"></audio>
         </div>
       </div>
     </article>
@@ -341,10 +353,11 @@ const EN={'n.exp':'Experience','n.proj':'Projects','n.ct':'Contact','n.cta':'Get
 'x1.d':'Agentic and multi-agent workflows, plus MCP servers in production.',
 'x2.d':'Authentication and digital-signature microservices, and a reporting pipeline on AWS.',
 'x3.d':'Construction-cost platform for architects.',
-'p.t':'Projects','p.s':'Open source on GitHub','p.gh':'View code on GitHub',
-'p1.d':'Platform for D&D campaigns on a local network: characters, a virtual tabletop, encounters, a market and bastions, plus a lore oracle built on RAG. The Go backend keeps the table in sync in real time with WebSockets and Redis pub/sub, stores everything in PostgreSQL with pgvector and runs a worker pool that generates embeddings with Ollama. It starts with Docker Compose profiles.',
-'p2.d':'Harness for long agentic workflows with Claude Code. A Go CLI plus a plugin with hooks, skills and 12 role agents make the agent work from contracts and TDD, with tests locked by sha256 and mutation testing. It records every decision in JSONL logs with a SQLite index and compares improvement rounds statistically.',
-'f.cl':'Client','f.cls':'sheets, virtual tabletop, chat','f.ses':'Session in','f.plg':'hooks · skills · 12 agents','f.rep':'and reports',
+'p.t':'Projects','p.s':'Live in production','p.web':'Visit site',
+'p1.d':'A platform to ship web apps with a legal and cost review on every deploy, built around Chile’s personal data law. An AI assistant deploys over MCP: it creates the app, its database and its secrets, and the gate blocks hard-coded credentials or personal data in logs before publishing. Usage-based billing with Webpay.',
+'p1.log':'A real Mister deploy, requested by an AI assistant',
+'p2.d':'A voice English tutor: a 20-minute real-time conversation with a tutor that lets you interrupt it and shows subtitles. It scores your pronunciation word by word and sound by sound. Monthly plans with usage caps and recurring card payments. Built and deployed end to end on Edicto.',
+'p2.rt':'Real-time voice','p2.listen':'Listen to the tutor.',
 's.s':'What I build with every day','s.ai':'AI and agents','s.data':'Data','s.cloud':'Cloud and DevOps','s.lang':'Languages',
 'c.t':'Let’s build something.','c.copy':'Copy email','c.r':'Response','c.rv':'Within 24 hours','c.h':'Local time in Santiago',
 'h.push':'Last push','c.fn':'Name','c.fe':'Email','c.fm':'Tell me about your project','c.send':'Send message','c.alt':'Or write to me directly',
@@ -365,6 +378,18 @@ function setLang(l){
   requestAnimationFrame(layout);
 }
 langBtn.addEventListener('click',()=>setLang(lang==='es'?'en':'es'));
+/* proyectos: reproductor del audio real del tutor de Mister */
+{
+  const aud=$('#aud'), btn=$('#audBtn'), el=$('#audEl');
+  if(aud&&btn&&el){
+    const etiqueta=()=>{const en=document.documentElement.lang==='en', on=!el.paused;
+      btn.setAttribute('aria-label', on?(en?'Pause the tutor':'Pausar al tutor'):(en?btn.dataset.en:btn.dataset.es))};
+    const estado=()=>{aud.classList.toggle('on',!el.paused); etiqueta()};
+    btn.addEventListener('click',()=>{el.paused?el.play().catch(()=>{}):el.pause()});
+    el.addEventListener('play',estado); el.addEventListener('pause',estado); el.addEventListener('ended',estado);
+    onLang.push(etiqueta); etiqueta();
+  }
+}
 let saved=null; try{saved=localStorage.getItem('eb-lang')}catch(e){}
 setLang(saved==='en'?'en':'es');
 
